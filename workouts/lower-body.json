@@ -1,0 +1,11 @@
+[
+  {
+    "title": "Lower body",
+    "steps": [
+      { "title": "Test1", "description": "Some description...", "duration": 45 },
+      { "title": "Rest", "description": "", "duration": 20, "type": "rest" },
+      { "title": "Test2", "description": "Some other description...", "duration": 45 },
+      { "title": "Cool down", "description": "Reeeeest...", "duration": 45, "type": "rest" }
+    ]
+  }
+]

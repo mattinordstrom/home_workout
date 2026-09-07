@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Upper body",
+    "steps": [
+      { "title": "Push-ups", "description": "Slow and controlled, chest towards the floor, elbows at 45 degrees.", "duration": 45 },
+      { "title": "Rest", "description": "Shake out the arms.", "duration": 20, "type": "rest" },
+      { "title": "Superman holds", "description": "Face down, lift chest, arms and legs. Hold and breathe.", "duration": 45 },
+      { "title": "Rest", "description": "Roll the shoulders back.", "duration": 20, "type": "rest" },
+      { "title": "Pike push-ups", "description": "Hips high, crown of the head towards the floor. Shoulders do the work.", "duration": 45 },
+      { "title": "Rest", "description": "Loosen the neck.", "duration": 20, "type": "rest" },
+      { "title": "Chair dips", "description": "Hands on a chair edge behind you, elbows straight back.", "duration": 45 },
+      { "title": "Rest", "description": "Stretch the chest in a doorway.", "duration": 20, "type": "rest" },
+      { "title": "Plank", "description": "Straight line from heels to head. Squeeze glutes, do not sag.", "duration": 45 },
+      { "title": "Long rest", "description": "Get some water before the lower body block.", "duration": 60, "type": "rest" }
+    ]
+  },
+  {
+    "title": "Lower body",
+    "steps": [
+      { "title": "Air squats", "description": "Feet shoulder width, knees tracking over the toes, chest up.", "duration": 45 },
+      { "title": "Rest", "description": "Walk it off.", "duration": 20, "type": "rest" },
+      { "title": "Reverse lunges", "description": "Alternate legs, back knee softly towards the floor.", "duration": 45 },
+      { "title": "Rest", "description": "Shake out the legs.", "duration": 20, "type": "rest" },
+      { "title": "Glute bridges", "description": "Drive through the heels, pause and squeeze at the top.", "duration": 45 },
+      { "title": "Rest", "description": "Breathe.", "duration": 20, "type": "rest" },
+      { "title": "Calf raises", "description": "Full range, slow on the way down.", "duration": 45 },
+      { "title": "Rest", "description": "Almost there.", "duration": 20, "type": "rest" },
+      { "title": "Wall sit", "description": "Thighs parallel to the floor. Hold to the buzzer.", "duration": 45 },
+      { "title": "Cool down", "description": "Hamstring and quad stretch, slow breathing.", "duration": 60, "type": "rest" }
+    ]
+  }
+]

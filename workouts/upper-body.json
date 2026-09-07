@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Upper body",
+    "steps": [
+      { "title": "Arm circles", "description": "Warm-up. Small circles forward, then backward.", "duration": 30 },
+      { "title": "Rest", "description": "", "duration": 15, "type": "rest" },
+      { "title": "Push-ups", "description": "Slow and controlled, chest towards the floor.", "duration": 45 },
+      { "title": "Rest", "description": "Shake out the arms.", "duration": 20, "type": "rest" },
+      { "title": "Chair dips", "description": "Elbows straight back, shoulders down.", "duration": 45 },
+      { "title": "Rest", "description": "", "duration": 20, "type": "rest" },
+      { "title": "Pike push-ups", "description": "Hips high, load the shoulders.", "duration": 45 },
+      { "title": "Rest", "description": "", "duration": 20, "type": "rest" },
+      { "title": "Superman holds", "description": "Lift chest, arms and legs. Hold.", "duration": 45 },
+      { "title": "Rest", "description": "", "duration": 20, "type": "rest" },
+      { "title": "Plank", "description": "Straight line, squeeze the glutes.", "duration": 45 },
+      { "title": "Cool down", "description": "Chest and shoulder stretch.", "duration": 45, "type": "rest" }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "full-body.json",  "name": "Full body (upper + lower)" },
+  { "file": "upper-body.json", "name": "Upper body only" },
+  { "file": "lower-body.json", "name": "Lower body only" }
+]
