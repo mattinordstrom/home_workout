@@ -10,6 +10,7 @@
     timer:    document.getElementById('timer'),
     desc:     document.getElementById('step-desc'),
     nextUp:   document.getElementById('next-up'),
+    cue:      document.getElementById('switch-cue'),
     bar:      document.getElementById('progress-bar'),
     start:    document.getElementById('start-btn'),
     prev:     document.getElementById('prev-btn'),
@@ -22,6 +23,8 @@
 
   const WARN_AT = 10;   // seconds remaining when the timer starts flashing
   const BEEP_AT = 3;    // beep on each of the final N seconds
+  const SWITCH_CUE = 3;  // how many seconds the "switch side" cue stays up
+  const SWITCH_LEAD = 2; // how many seconds before the handover the cue appears
 
   /* ---------------------------------------------------------------- state */
 
@@ -34,6 +37,7 @@
     done: false,
     frame: null,
     lastShown: null,  // last whole second painted, so we only repaint on change
+    switchBeeped: false,  // the side-switch cue has already sounded for this step
   };
 
   /* ------------------------------------------------------------ utilities */
@@ -56,6 +60,24 @@
   }
 
   const totalDuration = () => state.steps.reduce((sum, s) => sum + s.duration, 0);
+
+  /** Seconds-remaining at which a two-sided step hands over to the other side. */
+  const switchSecond = (step) => (step && step.switchSide ? Math.floor(step.duration / 2) : -1);
+
+  /** Seconds-remaining at which the cue goes up — SWITCH_LEAD ahead of the handover. */
+  const switchCueSecond = (step) => {
+    const at = switchSecond(step);
+    return at < 0 ? -1 : at + SWITCH_LEAD;
+  };
+
+  /** True while the "switch side" cue should be on screen for the current step. */
+  function switchCueActive() {
+    if (state.done || !state.steps.length) return false;
+    const from = switchCueSecond(state.steps[state.index]);
+    if (from < 0) return false;
+    const left = Math.ceil(state.remainingMs / 1000);
+    return left > 0 && left <= from && left > from - SWITCH_CUE;
+  }
 
   function elapsedSeconds() {
     let done = 0;
@@ -100,6 +122,8 @@
   }
 
   const countdownBeep = () => beep(660, 120);
+  // two flat mid blips, deliberately unlike the phase and countdown tones
+  const switchBeep = () => { beep(700, 150); beep(700, 150, 220); };
   const phaseBeep = (type) => {
     // exercise starts on a rising double blip, rest on a single lower one
     if (type === 'rest') {
@@ -178,6 +202,12 @@
         if (step.type !== undefined && step.type !== 'rest' && step.type !== 'exercise') {
           throw new Error(`${where} has unknown type "${step.type}" (expected "rest" or "exercise")`);
         }
+        if (step.switchSide !== undefined && typeof step.switchSide !== 'boolean') {
+          throw new Error(`${where} has a non-boolean switchSide (got ${JSON.stringify(step.switchSide)})`);
+        }
+        if (step.switchSide === true && step.duration < 2) {
+          throw new Error(`${where} is too short to split into two sides`);
+        }
       });
     });
   }
@@ -193,6 +223,7 @@
           description: typeof step.description === 'string' ? step.description : '',
           duration: step.duration,
           type: step.type === 'rest' ? 'rest' : 'exercise',
+          switchSide: step.switchSide === true,
         });
       });
     });
@@ -238,6 +269,7 @@
       state.index = 0;
       state.done = false;
       state.remainingMs = state.steps[0].duration * 1000;
+      state.switchBeeped = false;
       localStorage.setItem('workoutFile', file);
       hideBanner();
       if (wakeSupported) {
@@ -293,6 +325,9 @@
     }
 
     const secondsLeft = Math.ceil(state.remainingMs / 1000);
+    const switching = switchCueActive();
+    el.cue.hidden = !switching;
+    el.timer.classList.toggle('switching', switching);
     el.timer.classList.toggle(
       'warning',
       !state.done && state.steps.length > 0 && state.running && secondsLeft <= WARN_AT && secondsLeft > 0
@@ -320,6 +355,10 @@
     const shown = Math.ceil(state.remainingMs / 1000);
     if (shown !== state.lastShown) {
       state.lastShown = shown;
+      if (!state.switchBeeped && shown <= switchCueSecond(state.steps[state.index])) {
+        state.switchBeeped = true;
+        switchBeep();
+      }
       if (shown <= BEEP_AT) countdownBeep();
       render();
     }
@@ -359,6 +398,7 @@
       state.done = true;
       state.index = Math.max(0, state.steps.length - 1);
       state.remainingMs = 0;
+      state.switchBeeped = false;
       releaseWakeLock();
       phaseBeep('exercise');
       render();
@@ -367,6 +407,7 @@
     state.index = Math.max(0, index);
     state.done = false;
     state.remainingMs = state.steps[state.index].duration * 1000;
+    state.switchBeeped = false;
     if (autoStart || wasRunning) {
       phaseBeep(state.steps[state.index].type);
       start();
@@ -382,6 +423,7 @@
     state.index = 0;
     state.done = false;
     state.remainingMs = state.steps.length ? state.steps[0].duration * 1000 : 0;
+    state.switchBeeped = false;
     render();
   }
 
@@ -413,6 +455,7 @@
     const wasRunning = state.running;
     stop();
     state.remainingMs = state.steps[state.index].duration * 1000;
+    state.switchBeeped = false;
     if (wasRunning) start(); else render();
   });
   el.reset.addEventListener('click', confirmReset);

@@ -4,6 +4,7 @@
   --dim: #8b95a7;
   --line: #4b515c;
   --accent: #4da3ff;
+  --switch: #ffd23f;
   --panel: #3f444e;
 
   /* phase palette, overridden per data-phase below */
@@ -49,7 +50,7 @@ body {
 #workout-select {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 30%;
+  margin-right: 80px;
   min-height: 44px;
   padding: 0 10px;
   background: var(--panel);
@@ -143,6 +144,14 @@ body {
   border-radius: 18px;
 }
 
+/* mid-step "switch side" cue; the final-10s red warning below outranks it */
+.timer.switching { color: var(--switch); animation: flash-switch 0.5s steps(1, end) infinite; }
+
+@keyframes flash-switch {
+  0%   { color: var(--switch); background: transparent; }
+  50%  { color: #1c1f25;       background: var(--switch); }
+}
+
 .timer.warning { color: #ff4d4d; animation: flash 1s steps(1, end) infinite; }
 
 @keyframes flash {
@@ -151,7 +160,29 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .timer.warning { animation: none; color: #ff4d4d; }
+  .timer.warning   { animation: none; color: #ff4d4d; }
+  .timer.switching { animation: none; color: var(--switch); }
+}
+
+.switch-cue {
+  margin: 0;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--switch);
+  color: #1c1f25;
+  font-size: clamp(15px, 4.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  animation: pulse-switch 0.5s steps(1, end) infinite;
+}
+
+@keyframes pulse-switch {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-cue { animation: none; }
 }
 
 .step-desc {

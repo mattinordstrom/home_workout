@@ -62,7 +62,8 @@ the blocks run once each, top to bottom.
     "title": "Upper body",
     "steps": [
       { "title": "Push-ups", "description": "Slow and controlled.", "duration": 45 },
-      { "title": "Rest", "description": "Shake out the arms.", "duration": 20, "type": "rest" }
+      { "title": "Rest", "description": "Shake out the arms.", "duration": 20, "type": "rest" },
+      { "title": "Side plank", "description": "Right side first.", "duration": 60, "switchSide": true }
     ]
   }
 ]
@@ -74,6 +75,26 @@ the blocks run once each, top to bottom.
 | `duration` | yes | Seconds, a positive number |
 | `description` | no | Shown under the timer |
 | `type` | no | `"exercise"` (default) or `"rest"` — picks the colour |
+| `switchSide` | no | `true` for a two-sided exercise — see below |
+
+### Two-sided exercises
+
+Set `"switchSide": true` on a step that is done right side first, then left. The
+step's `duration` is the *total* for both sides, so a 60-second side plank means 30
+seconds a side.
+
+The handover falls at `floor(duration / 2)` seconds remaining. The cue goes up two
+seconds **before** that, so you get a warning rather than a surprise: the timer
+flashes yellow, a **SWITCH SIDE** badge appears and a double blip sounds. The cue
+runs for 3 seconds — the two seconds of warning plus the handover second itself.
+
+For a 60-second step the badge is therefore up at 32, 31 and 30 seconds remaining,
+and the switch itself happens at 30.
+
+If the cue overlaps the last 10 seconds — only possible on steps of 24 seconds or
+less — the red final-countdown flash takes over the digits, but the yellow badge
+still shows. Both timings are constants at the top of `app.js` (`SWITCH_LEAD`,
+`SWITCH_CUE`).
 
 To add a workout: drop a new `.json` file in `workouts/` and add one line to
 `workouts/index.json`. A malformed file shows an error banner naming the offending
