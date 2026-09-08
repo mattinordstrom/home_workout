@@ -11,6 +11,7 @@
     desc:     document.getElementById('step-desc'),
     nextUp:   document.getElementById('next-up'),
     cue:      document.getElementById('switch-cue'),
+    icon:     document.getElementById('switch-icon'),
     bar:      document.getElementById('progress-bar'),
     start:    document.getElementById('start-btn'),
     prev:     document.getElementById('prev-btn'),
@@ -52,11 +53,9 @@
     el.banner.hidden = true;
   }
 
+  /** Always a plain second count — a 90s step reads "90", never "1:30". */
   function formatTime(ms) {
-    const total = Math.max(0, Math.ceil(ms / 1000));
-    const m = Math.floor(total / 60);
-    const s = total % 60;
-    return m > 0 ? `${m}:${String(s).padStart(2, '0')}` : String(s);
+    return String(Math.max(0, Math.ceil(ms / 1000)));
   }
 
   const totalDuration = () => state.steps.reduce((sum, s) => sum + s.duration, 0);
@@ -297,6 +296,7 @@
       document.body.dataset.phase = 'idle';
       el.context.textContent = 'No workout loaded';
       el.title.textContent = 'Ready';
+      el.icon.hidden = true;
       el.timer.textContent = '--';
       el.desc.textContent = '';
       el.desc.hidden = true;
@@ -306,6 +306,7 @@
       document.body.dataset.phase = 'done';
       el.context.textContent = 'Workout complete';
       el.title.textContent = 'Done';
+      el.icon.hidden = true;
       el.timer.textContent = '0';
       el.desc.textContent = 'Nice work.';
       el.desc.hidden = false;
@@ -315,11 +316,14 @@
       document.body.dataset.phase = step.type;
       el.context.textContent = `${step.blockTitle} · step ${state.index + 1} of ${state.steps.length}`;
       el.title.textContent = step.title;
+      el.icon.hidden = !step.switchSide;
       el.timer.textContent = formatTime(state.remainingMs);
       el.desc.textContent = step.description;
       el.desc.hidden = !step.description;   // no empty bordered box
       const next = state.steps[state.index + 1];
-      el.nextUp.textContent = next ? `Next: ${next.title} · ${next.duration}s` : 'Last step';
+      el.nextUp.textContent = next
+        ? `Next: ${next.title}${next.switchSide ? ' \u21c4' : ''} · ${next.duration}s`
+        : 'Last step';
       const total = totalDuration();
       el.bar.style.width = total ? `${(elapsedSeconds() / total) * 100}%` : '0%';
     }

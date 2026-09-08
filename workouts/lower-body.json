@@ -2,10 +2,192 @@
   {
     "title": "Lower body",
     "steps": [
-      { "title": "Test1", "description": "Some description...", "duration": 45 },
-      { "title": "Rest", "description": "", "duration": 20, "type": "rest" },
-      { "title": "Test2", "description": "Some other description...", "duration": 45 },
-      { "title": "Cool down", "description": "Reeeeest...", "duration": 45, "type": "rest" }
+      {
+        "title": "Warmup (jumping jacks)",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Frog squats",
+        "description": "Fingrarna ska röra marken hela tiden",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Single leg romanian deadlift",
+        "description": "Balansera på ett ben, luta framåt",
+        "duration": 44,
+        "switchSide": true
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Glute bridge",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "WALL SIT (no1)",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Bulgarian split squats",
+        "duration": 44,
+        "switchSide": true
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Sumo walks",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Switching lunges",
+        "description": "Exploderande rörelse eller stegvis",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Squat side leg raises",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "WALL SIT (no2)",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Alt. assisted pistol squats",
+        "description": "Sitt ner med ett ben rakt. Res dig med samma ben. Byt därefter till andra benet",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Back and forth lunges",
+        "duration": 44,
+        "switchSide": true
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Kick backs",
+        "duration": 44,
+        "switchSide": true
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Elevated side squats",
+        "duration": 44,
+        "switchSide": true
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "WALL SIT (no3)",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Alt. Curtsy lunges",
+        "description": "Ena benet bakom det andra",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Butt kicks",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Crab walks",
+        "description": "Håll dig lågt, gå i sidled",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Calf raises",
+        "duration": 45
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "WALL SIT (no4)",
+        "duration": 45
+      }
     ]
   }
 ]

@@ -18,6 +18,10 @@ body[data-phase="done"]     { --phase: #c792ea; --phase-soft: rgba(199, 146, 234
 
 * { box-sizing: border-box; }
 
+/* An author `display` beats the browser's built-in [hidden] rule, so any element
+   JS hides via .hidden needs this guard. Keep it above the layout rules. */
+[hidden] { display: none !important; }
+
 html, body {
   height: 100%;
   margin: 0;
@@ -122,6 +126,28 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dim);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.switch-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  padding: 1px 6px;
+  border: 1px solid var(--switch);
+  border-radius: 8px;
+  color: var(--switch);
+  font-size: clamp(15px, 4vw, 24px);
+  line-height: 1.35;
 }
 
 .step-title {

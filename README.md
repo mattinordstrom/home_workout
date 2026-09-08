@@ -91,6 +91,10 @@ runs for 3 seconds — the two seconds of warning plus the handover second itsel
 For a 60-second step the badge is therefore up at 32, 31 and 30 seconds remaining,
 and the switch itself happens at 30.
 
+A two-sided step also shows a small **⇄** icon next to its title for its whole
+duration, so you know the switch is coming before the badge fires, and the "Next:"
+line marks an upcoming two-sided step with the same icon.
+
 If the cue overlaps the last 10 seconds — only possible on steps of 24 seconds or
 less — the red final-countdown flash takes over the digits, but the yellow badge
 still shows. Both timings are constants at the top of `app.js` (`SWITCH_LEAD`,

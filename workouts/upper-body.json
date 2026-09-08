@@ -3,83 +3,142 @@
     "title": "Upper body",
     "steps": [
       {
-        "title": "Arm circles",
-        "description": "Warm-up. Small circles forward, then backward.",
-        "duration": 30,
+        "title": "Incline Diamond Squeeze Pushups",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Assisted One arm Pushups",
+        "duration": 40,
         "switchSide": true
       },
       {
         "title": "Rest",
-        "description": "",
-        "duration": 15,
-        "type": "rest"
-      },
-      {
-        "title": "Push-ups",
-        "description": "Slow and controlled, chest towards the floor.",
-        "duration": 45
-      },
-      {
-        "title": "Rest",
-        "description": "Shake out the arms.",
         "duration": 20,
         "type": "rest"
       },
       {
-        "title": "Chair dips",
-        "description": "Elbows straight back, shoulders down.",
-        "duration": 45
+        "title": "Dips",
+        "duration": 40
       },
       {
         "title": "Rest",
-        "description": "",
         "duration": 20,
         "type": "rest"
       },
       {
-        "title": "Single-arm shoulder taps",
-        "description": "Right hand taps first, then swap.",
-        "duration": 50,
+        "title": "Dumbbell single arm kick backs",
+        "duration": 40,
         "switchSide": true
       },
       {
         "title": "Rest",
-        "description": "",
         "duration": 20,
         "type": "rest"
       },
       {
-        "title": "Pike push-ups",
-        "description": "Hips high, load the shoulders.",
-        "duration": 45
+        "title": "Single arm overhead tricep extensions",
+        "description": "Andra armen på axeln",
+        "duration": 40,
+        "switchSide": true
       },
       {
         "title": "Rest",
-        "description": "",
         "duration": 20,
         "type": "rest"
       },
       {
-        "title": "Superman holds",
-        "description": "Lift chest, arms and legs. Hold.",
-        "duration": 45
+        "title": "Elevated pike pushups",
+        "duration": 40
       },
       {
         "title": "Rest",
-        "description": "",
         "duration": 20,
         "type": "rest"
       },
       {
-        "title": "Plank",
-        "description": "Straight line, squeeze the glutes.",
-        "duration": 45
+        "title": "Dumbbell lateral frontal raise",
+        "description": "upp, in, upp, ner, ut, ner",
+        "duration": 40
       },
       {
-        "title": "Cool down",
-        "description": "Chest and shoulder stretch.",
-        "duration": 45,
+        "title": "Rest",
+        "duration": 20,
         "type": "rest"
+      },
+      {
+        "title": "Bent over rear delt raise",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Pull ups",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Single arm bent over rows",
+        "duration": 40,
+        "switchSide": true
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Shrugs",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Wall assisted bicep curls",
+        "description": "Luta mot väggen. Stå på hälarna",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Hammer curls",
+        "description": "Luta mot väggen. Stå på hälarna",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Leg raises",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 20,
+        "type": "rest"
+      },
+      {
+        "title": "Russian twist",
+        "duration": 40
       }
     ]
   }
