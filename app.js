@@ -330,7 +330,10 @@
 
     const secondsLeft = Math.ceil(state.remainingMs / 1000);
     const switching = switchCueActive();
-    el.cue.hidden = !switching;
+    // Reserve the cue's box for the whole two-sided step (not just while it's
+    // showing) so it can't push the layout around when it blinks on/off.
+    el.cue.hidden = state.done || !step || !step.switchSide;
+    el.cue.classList.toggle('visible', switching);
     el.timer.classList.toggle('switching', switching);
     el.timer.classList.toggle(
       'warning',

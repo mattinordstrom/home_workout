@@ -200,16 +200,10 @@ body {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  animation: pulse-switch 0.5s steps(1, end) infinite;
+  visibility: hidden;
 }
 
-@keyframes pulse-switch {
-  50% { opacity: 0.35; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .switch-cue { animation: none; }
-}
+.switch-cue.visible { visibility: visible; }
 
 .step-desc {
   margin: 0;

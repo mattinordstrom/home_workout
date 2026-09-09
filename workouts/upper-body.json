@@ -8,7 +8,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -18,7 +18,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -27,7 +27,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -37,7 +37,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -48,7 +48,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -57,26 +57,27 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
         "title": "Dumbbell lateral frontal raise",
-        "description": "upp, in, upp, ner, ut, ner",
+        "description": "Upp, in, upp, ner, ut, ner",
         "duration": 40
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
         "title": "Bent over rear delt raise",
+        "description": "Flaxa med vingarna",
         "duration": 40
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -85,7 +86,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -95,7 +96,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -104,7 +105,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -114,7 +115,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -124,7 +125,7 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
@@ -133,11 +134,20 @@
       },
       {
         "title": "Rest",
-        "duration": 20,
+        "duration": 25,
         "type": "rest"
       },
       {
         "title": "Russian twist",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 25,
+        "type": "rest"
+      },
+      {
+        "title": "Situps",
         "duration": 40
       }
     ]

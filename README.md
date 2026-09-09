@@ -62,7 +62,7 @@ the blocks run once each, top to bottom.
     "title": "Upper body",
     "steps": [
       { "title": "Push-ups", "description": "Slow and controlled.", "duration": 45 },
-      { "title": "Rest", "description": "Shake out the arms.", "duration": 20, "type": "rest" },
+      { "title": "Rest", "description": "Shake out the arms.", "duration": 25, "type": "rest" },
       { "title": "Side plank", "description": "Right side first.", "duration": 60, "switchSide": true }
     ]
   }
