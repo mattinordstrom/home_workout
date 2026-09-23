@@ -149,6 +149,24 @@
       {
         "title": "Situps",
         "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 25,
+        "type": "rest"
+      },
+      {
+        "title": "Horizontal chest press - bar",
+        "duration": 40
+      },
+      {
+        "title": "Rest",
+        "duration": 25,
+        "type": "rest"
+      },
+      {
+        "title": "Vertical rows (single bar)",
+        "duration": 40
       }
     ]
   }
