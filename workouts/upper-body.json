@@ -12,9 +12,8 @@
         "type": "rest"
       },
       {
-        "title": "Assisted One arm Pushups",
-        "duration": 40,
-        "switchSide": true
+        "title": "Dips",
+        "duration": 40
       },
       {
         "title": "Rest",
@@ -22,8 +21,9 @@
         "type": "rest"
       },
       {
-        "title": "Dips",
-        "duration": 40
+        "title": "Assisted One arm Pushups",
+        "duration": 40,
+        "switchSide": true
       },
       {
         "title": "Rest",

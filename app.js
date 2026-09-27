@@ -305,10 +305,10 @@
     } else if (state.done) {
       document.body.dataset.phase = 'done';
       el.context.textContent = 'Workout complete';
-      el.title.textContent = 'Done';
+      el.title.textContent = 'Done!';
       el.icon.hidden = true;
       el.timer.textContent = '0';
-      el.desc.textContent = 'Nice work.';
+      el.desc.textContent = '💡 REMEMBER! Log activity in app';
       el.desc.hidden = false;
       el.nextUp.textContent = '';
       el.bar.style.width = '100%';
