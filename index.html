@@ -13,6 +13,7 @@
   <select id="workout-select" aria-label="Choose workout">
     <option value="">Loading…</option>
   </select>
+  <button id="list-btn" class="list-btn" type="button" title="Show exercises" aria-label="Show exercises">&#9776;</button>
   <div class="toggles">
     <button id="sound-toggle" class="toggle" type="button" aria-pressed="true" title="Sound">
       <span class="toggle-icon" aria-hidden="true">&#9834;</span>
@@ -55,6 +56,14 @@
   <button id="next-btn"    class="ctl"      type="button" title="Skip step">&#9654;&#9654;</button>
   <button id="reset-btn"   class="ctl"      type="button" title="Reset workout">&#10006;</button>
 </footer>
+
+<div id="list-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="list-title" hidden>
+  <div class="overlay-head">
+    <h2 id="list-title" class="overlay-title">Exercises</h2>
+    <button id="list-close" class="overlay-close" type="button" aria-label="Close">&#10005;</button>
+  </div>
+  <div id="list-body" class="overlay-body"></div>
+</div>
 
 <script src="app.js"></script>
 </body>

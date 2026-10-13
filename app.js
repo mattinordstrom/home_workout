@@ -20,6 +20,11 @@
     reset:    document.getElementById('reset-btn'),
     sound:    document.getElementById('sound-toggle'),
     wake:     document.getElementById('wake-toggle'),
+    listBtn:  document.getElementById('list-btn'),
+    overlay:  document.getElementById('list-overlay'),
+    listTitle: document.getElementById('list-title'),
+    listBody: document.getElementById('list-body'),
+    listClose: document.getElementById('list-close'),
   };
 
   const WARN_AT = 10;   // seconds remaining when the timer starts flashing
@@ -346,6 +351,60 @@
     el.next.disabled = !state.steps.length || state.done;
     el.restart.disabled = !state.steps.length || state.done;
     el.reset.disabled = !state.steps.length;
+    el.listBtn.disabled = !state.steps.length;
+  }
+
+  /* --------------------------------------------------------- exercise list */
+
+  function openList() {
+    if (!state.steps.length) return;
+    el.listTitle.textContent = el.select.options[el.select.selectedIndex]?.textContent || 'Exercises';
+    el.listBody.innerHTML = '';
+    let list = null;
+    let lastBlock = -1;
+    let n = 0;
+    state.steps.forEach((step) => {
+      if (step.type === 'rest') return;
+      if (step.blockIndex !== lastBlock) {
+        lastBlock = step.blockIndex;
+        const h = document.createElement('h3');
+        h.textContent = step.blockTitle;
+        list = document.createElement('ol');
+        el.listBody.append(h, list);
+      }
+      const li = document.createElement('li');
+      const num = document.createElement('span');
+      num.className = 'ex-num';
+      num.textContent = `${++n}.`;
+      const main = document.createElement('span');
+      main.className = 'ex-main';
+      main.textContent = step.title;
+      if (step.switchSide) {
+        const side = document.createElement('span');
+        side.className = 'ex-side';
+        side.title = 'Two-sided — switches halfway';
+        side.textContent = '\u21c4';
+        main.appendChild(side);
+      }
+      if (step.description) {
+        const desc = document.createElement('span');
+        desc.className = 'ex-desc';
+        desc.textContent = step.description;
+        main.appendChild(desc);
+      }
+      const dur = document.createElement('span');
+      dur.className = 'ex-dur';
+      dur.textContent = `${step.duration}s`;
+      li.append(num, main, dur);
+      list.appendChild(li);
+    });
+    el.overlay.hidden = false;
+    el.listClose.focus();
+  }
+
+  function closeList() {
+    el.overlay.hidden = true;
+    el.listBtn.focus();
   }
 
   /* --------------------------------------------------------- timer engine */
@@ -472,7 +531,14 @@
 
   el.select.addEventListener('change', () => loadWorkout(el.select.value));
 
+  el.listBtn.addEventListener('click', openList);
+  el.listClose.addEventListener('click', closeList);
+
   document.addEventListener('keydown', (e) => {
+    if (!el.overlay.hidden) {
+      if (e.code === 'Escape') closeList();
+      return;
+    }
     if (e.target.tagName === 'SELECT') return;
     if (e.code === 'Space') { e.preventDefault(); state.running ? pause() : start(); }
     else if (e.code === 'ArrowRight') goTo(state.index + 1, false);
