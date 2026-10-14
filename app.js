@@ -25,6 +25,9 @@
     listTitle: document.getElementById('list-title'),
     listBody: document.getElementById('list-body'),
     listClose: document.getElementById('list-close'),
+    settingsBtn: document.getElementById('settings-btn'),
+    settings: document.getElementById('settings-overlay'),
+    settingsClose: document.getElementById('settings-close'),
   };
 
   const WARN_AT = 10;   // seconds remaining when the timer starts flashing
@@ -416,6 +419,16 @@
     el.listBtn.focus();
   }
 
+  function openSettings() {
+    el.settings.hidden = false;
+    el.settingsClose.focus();
+  }
+
+  function closeSettings() {
+    el.settings.hidden = true;
+    el.settingsBtn.focus();
+  }
+
   /* --------------------------------------------------------- timer engine */
 
   function tick() {
@@ -542,10 +555,16 @@
 
   el.listBtn.addEventListener('click', openList);
   el.listClose.addEventListener('click', closeList);
+  el.settingsBtn.addEventListener('click', openSettings);
+  el.settingsClose.addEventListener('click', closeSettings);
 
   document.addEventListener('keydown', (e) => {
     if (!el.overlay.hidden) {
       if (e.code === 'Escape') closeList();
+      return;
+    }
+    if (!el.settings.hidden) {
+      if (e.code === 'Escape') closeSettings();
       return;
     }
     if (e.target.tagName === 'SELECT') return;

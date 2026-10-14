@@ -13,17 +13,8 @@
   <select id="workout-select" aria-label="Choose workout">
     <option value="">Loading…</option>
   </select>
-  <button id="list-btn" class="list-btn" type="button" title="Show exercises" aria-label="Show exercises">&#9776;</button>
-  <div class="toggles">
-    <button id="sound-toggle" class="toggle" type="button" aria-pressed="true" title="Sound">
-      <span class="toggle-icon" aria-hidden="true">&#9834;</span>
-      <span class="toggle-label">Sound</span>
-    </button>
-    <button id="wake-toggle" class="toggle" type="button" aria-pressed="true" title="Keep screen on">
-      <span class="toggle-icon" aria-hidden="true">&#9788;</span>
-      <span class="toggle-label">Screen</span>
-    </button>
-  </div>
+  <button id="list-btn" class="icon-btn list-btn" type="button" title="Show exercises" aria-label="Show exercises">&#9776;</button>
+  <button id="settings-btn" class="icon-btn" type="button" title="Settings" aria-label="Settings">&#9881;</button>
 </header>
 
 <div id="banner" class="banner" hidden></div>
@@ -63,6 +54,31 @@
     <button id="list-close" class="overlay-close" type="button" aria-label="Close">&#10005;</button>
   </div>
   <div id="list-body" class="overlay-body"></div>
+</div>
+
+<div id="settings-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <div class="overlay-head">
+    <h2 id="settings-title" class="overlay-title">Settings</h2>
+    <button id="settings-close" class="overlay-close" type="button" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="overlay-body">
+    <button id="sound-toggle" class="setting" type="button" aria-pressed="true">
+      <span class="setting-icon" aria-hidden="true">&#9834;</span>
+      <span class="setting-text">
+        <span class="setting-label">Sound</span>
+        <span class="setting-desc">Beeps on step changes and countdown</span>
+      </span>
+      <span class="switch" aria-hidden="true"></span>
+    </button>
+    <button id="wake-toggle" class="setting" type="button" aria-pressed="true">
+      <span class="setting-icon" aria-hidden="true">&#9788;</span>
+      <span class="setting-text">
+        <span class="setting-label">Screen</span>
+        <span class="setting-desc">Keep the screen on during a workout</span>
+      </span>
+      <span class="switch" aria-hidden="true"></span>
+    </button>
+  </div>
 </div>
 
 <script src="app.js"></script>
