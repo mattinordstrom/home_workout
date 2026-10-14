@@ -396,3 +396,20 @@ body[data-phase="idle"] .ctl.main { color: var(--fg); }
 
 .setting[aria-pressed="true"] .switch { background: var(--accent); }
 .setting[aria-pressed="true"] .switch::after { transform: translateX(18px); }
+
+.number-field { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; color: var(--dim); }
+
+.number-field input {
+  width: 72px;
+  min-height: 40px;
+  padding: 0 8px;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.number-field input:focus { outline: none; border-color: var(--accent); }

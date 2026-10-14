@@ -28,12 +28,14 @@
     settingsBtn: document.getElementById('settings-btn'),
     settings: document.getElementById('settings-overlay'),
     settingsClose: document.getElementById('settings-close'),
+    restInput: document.getElementById('rest-duration'),
   };
 
   const WARN_AT = 10;   // seconds remaining when the timer starts flashing
   const BEEP_AT = 3;    // beep on each of the final N seconds
   const SWITCH_CUE = 3;  // how many seconds the "switch side" cue stays up
   const SWITCH_LEAD = 2; // how many seconds before the handover the cue appears
+  const DEFAULT_REST = 25;
 
   /* ---------------------------------------------------------------- state */
 
@@ -184,6 +186,33 @@
   });
   window.addEventListener('pagehide', releaseWakeLock);
 
+  /* -------------------------------------------------------- rest duration */
+
+  const parseRest = (value) => {
+    const n = Math.round(Number(value));
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+
+  let restDuration = parseRest(localStorage.getItem('restDuration')) || DEFAULT_REST;
+
+  /** Apply a new default rest length to every rest step the JSON left without a duration. */
+  function setRestDuration(seconds) {
+    const delta = (seconds - restDuration) * 1000;
+    restDuration = seconds;
+    localStorage.setItem('restDuration', String(seconds));
+    el.restInput.value = String(seconds);
+    if (!delta) return;
+    state.steps.forEach((step) => {
+      if (step.usesRestSetting) step.duration = seconds;
+    });
+    const current = state.steps[state.index];
+    if (!state.done && current && current.usesRestSetting) {
+      state.remainingMs = Math.max(0, state.remainingMs + delta);
+      if (state.running) state.deadline += delta;
+    }
+    render();
+  }
+
   /* --------------------------------------------------------- data loading */
 
   function validate(data, file) {
@@ -203,7 +232,8 @@
         const where = `${file}: "${block.title}" step ${s + 1}`;
         if (!step || typeof step !== 'object') throw new Error(`${where} is not an object`);
         if (typeof step.title !== 'string' || !step.title.trim()) throw new Error(`${where} is missing a title`);
-        if (typeof step.duration !== 'number' || !Number.isFinite(step.duration) || step.duration <= 0) {
+        const restWithoutDuration = step.type === 'rest' && step.duration === undefined;
+        if (!restWithoutDuration && (typeof step.duration !== 'number' || !Number.isFinite(step.duration) || step.duration <= 0)) {
           throw new Error(`${where} needs a positive numeric duration (got ${JSON.stringify(step.duration)})`);
         }
         if (step.type !== undefined && step.type !== 'rest' && step.type !== 'exercise') {
@@ -223,12 +253,14 @@
     const steps = [];
     blocks.forEach((block, blockIndex) => {
       block.steps.forEach((step) => {
+        const usesRestSetting = step.type === 'rest' && step.duration === undefined;
         steps.push({
           blockTitle: block.title,
           blockIndex,
           title: step.title,
           description: typeof step.description === 'string' ? step.description : '',
-          duration: step.duration,
+          duration: usesRestSetting ? restDuration : step.duration,
+          usesRestSetting,
           type: step.type === 'rest' ? 'rest' : 'exercise',
           switchSide: step.switchSide === true,
         });
@@ -557,6 +589,9 @@
   el.listClose.addEventListener('click', closeList);
   el.settingsBtn.addEventListener('click', openSettings);
   el.settingsClose.addEventListener('click', closeSettings);
+  el.restInput.addEventListener('change', () => {
+    setRestDuration(parseRest(el.restInput.value) || restDuration);
+  });
 
   document.addEventListener('keydown', (e) => {
     if (!el.overlay.hidden) {
@@ -565,6 +600,7 @@
     }
     if (!el.settings.hidden) {
       if (e.code === 'Escape') closeSettings();
+      else if (e.code === 'Enter' && e.target === el.restInput) el.restInput.blur();
       return;
     }
     if (e.target.tagName === 'SELECT') return;
@@ -577,6 +613,7 @@
 
   el.sound.setAttribute('aria-pressed', String(soundOn));
   el.wake.setAttribute('aria-pressed', String(wakeSupported && wakeWanted));
+  el.restInput.value = String(restDuration);
   render();
   loadManifest();
 })();

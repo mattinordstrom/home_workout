@@ -35,10 +35,9 @@ once. `key.pem` and `cert.pem` are gitignored.
 | ◀◀ / ▶▶ | Previous / skip step (also `←` / `→`) |
 | ↻ | Restart the current step |
 | ✖ | Reset to the first step (asks for confirmation first) |
-| ♪ | Beeps on the final 3 seconds and at each phase change |
-| ☼ | Keep the screen awake (on by default) |
+| ⚙ | Settings: sound (beeps on the final 3 seconds and at each phase change), keep the screen awake (on by default), rest duration |
 
-Both toggles are remembered in `localStorage`, as is the last workout you picked.
+Settings are remembered in `localStorage`, as is the last workout you picked.
 
 The timer counts down in green during an exercise and blue during rest, and flashes
 red over the last 10 seconds of every step.
@@ -72,7 +71,7 @@ the blocks run once each, top to bottom.
 | Field | Required | Notes |
 | --- | --- | --- |
 | `title` | yes | Shown large above the timer |
-| `duration` | yes | Seconds, a positive number |
+| `duration` | yes* | Seconds, a positive number. *Optional on rest steps — omitted means the **Rest duration** setting (default 25s) |
 | `description` | no | Shown under the timer |
 | `type` | no | `"exercise"` (default) or `"rest"` — picks the colour |
 | `switchSide` | no | `true` for a two-sided exercise — see below |
