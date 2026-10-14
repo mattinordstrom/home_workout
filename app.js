@@ -363,7 +363,10 @@
     let list = null;
     let lastBlock = -1;
     let n = 0;
-    state.steps.forEach((step) => {
+    let current = state.index;
+    while (current >= 0 && state.steps[current].type === 'rest') current--;
+    let currentLi = null;
+    state.steps.forEach((step, i) => {
       if (step.type === 'rest') return;
       if (step.blockIndex !== lastBlock) {
         lastBlock = step.blockIndex;
@@ -396,9 +399,15 @@
       dur.className = 'ex-dur';
       dur.textContent = `${step.duration}s`;
       li.append(num, main, dur);
+      if (i === current) {
+        li.className = 'current';
+        li.setAttribute('aria-current', 'step');
+        currentLi = li;
+      }
       list.appendChild(li);
     });
     el.overlay.hidden = false;
+    currentLi?.scrollIntoView({ block: 'center' });
     el.listClose.focus();
   }
 
